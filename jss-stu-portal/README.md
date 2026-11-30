@@ -36,3 +36,15 @@ Set `MONGO_URI` to enable external MongoDB configuration. When absent, the API u
 ```bash
 docker compose up --build
 ```
+
+## Deploy the frontend to Vercel
+
+The frontend lives in `frontend/`. In the Vercel project settings, use:
+
+- **Root Directory:** `jss-stu-portal/frontend` (the directory containing `package.json`)
+- **Framework Preset:** Vite
+- **Install Command:** `npm install`
+- **Build Command:** `npm run build`
+- **Output Directory:** `dist`
+
+The frontend package includes Vite as a production dependency, and its build script runs `vite build`. After pushing changes to the configured production branch, verify that the new Vercel deployment uses the latest commit. If a deployment log reports `vite: command not found`, check that it is building from the frontend directory and that it has picked up the latest commit.

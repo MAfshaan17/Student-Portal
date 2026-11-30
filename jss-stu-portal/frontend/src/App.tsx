@@ -5,6 +5,7 @@ import {
   Download, FileBadge, GraduationCap, LayoutDashboard, LogOut, Menu, Printer,
   Settings, UserRound, UsersRound, X
 } from "lucide-react";
+import { ApiError, loginStudent } from "./api";
 
 const student = {
   name: "ABHAY YAGATI",
@@ -91,15 +92,22 @@ function Login() {
   const [usn, setUsn] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const navigate = useNavigate();
 
-  const submit = (event: React.FormEvent) => {
+  const submit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (usn.trim().toUpperCase() === student.usn && password.trim() === "8123082600") {
-      localStorage.setItem("jss_session", "student");
+    setError("");
+    setSubmitting(true);
+    try {
+      const session = await loginStudent(usn.trim(), password);
+      localStorage.setItem("jss_session", session.access_token);
+      localStorage.setItem("jss_role", session.role);
       navigate("/dashboard");
-    } else {
-      setError("Invalid USN or password.");
+    } catch (cause) {
+      setError(cause instanceof ApiError ? cause.message : "Login failed. Please try again.");
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -129,7 +137,7 @@ function Login() {
             <button type="button" className="text-button" onClick={() => alert("Please contact the University Controller Office to reset your password.")}>Forgot password?</button>
           </div>
           {error && <p className="form-error">{error}</p>}
-          <button className="primary-button" type="submit">Login</button>
+          <button className="primary-button" type="submit" disabled={submitting}>{submitting ? "Signing in…" : "Login"}</button>
         </form>
       </section>
     </main>
@@ -175,7 +183,7 @@ function Shell({ children }: { children: React.ReactNode }) {
             const Icon = item.icon;
             return <Link key={item.path} className={location.pathname === item.path ? "active" : ""} to={item.path} onClick={() => setMobileOpen(false)}><Icon /><span>{item.label}</span></Link>;
           })}
-          <button onClick={() => { localStorage.removeItem("jss_session"); navigate("/login"); }}><LogOut /><span>Logout</span></button>
+          <button onClick={() => { localStorage.removeItem("jss_session"); localStorage.removeItem("jss_role"); navigate("/login"); }}><LogOut /><span>Logout</span></button>
         </nav>
       </aside>
       {mobileOpen && <div className="overlay" onClick={() => setMobileOpen(false)} />}
