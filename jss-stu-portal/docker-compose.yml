@@ -1,0 +1,18 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-development-only-change-this-secret}
+      STUDENT_DEMO_PASSWORD: ${STUDENT_DEMO_PASSWORD:-Demo@123}
+      ADMIN_DEMO_PASSWORD: ${ADMIN_DEMO_PASSWORD:-Admin@123}
+      MONGO_URI: ${MONGO_URI:-}
+    volumes:
+      - ./backend/data:/app/backend/data
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
