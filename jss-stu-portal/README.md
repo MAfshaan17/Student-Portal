@@ -4,7 +4,7 @@ Prototype React and FastAPI application for JSS Science and Technology Universit
 
 ## Demo accounts
 
-- Student: `01JST24UIS003` / `Demo@123`
+- Student: `01JST24UIS003` / `81230` or `82600`
 - Admin: `ADMIN1002` / `Admin@123`
 
 All academic values are simulated demonstration data.

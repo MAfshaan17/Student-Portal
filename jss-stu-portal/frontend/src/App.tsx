@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import {
-  Bell, BriefcaseBusiness, CalendarDays, ChevronDown, CircleHelp, ClipboardCheck,
+  Bell, CalendarDays, CircleHelp, ClipboardCheck,
   Download, FileBadge, GraduationCap, LayoutDashboard, LogOut, Menu, Printer,
   Settings, UserRound, UsersRound, X
 } from "lucide-react";
@@ -10,18 +10,78 @@ const student = {
   name: "ABHAY YAGATI",
   usn: "01JST24UIS003",
   department: "Information Science and Engineering",
-  semester: "I Semester",
+  semester: "V Semester",
   college: "SJCE",
 };
 
 export const subjects = [
-  { no: 1, code: "SAMPLE-M101", name: "M1 – Engineering Mathematics I", type: "Theory", credits: 4, points: 0, grade: "F" },
-  { no: 2, code: "SAMPLE-CY101", name: "Engineering Chemistry", type: "Theory", credits: 4, points: 0, grade: "F" },
-  { no: 3, code: "SAMPLE-CS101", name: "C Programming", type: "Theory", credits: 4, points: 0, grade: "F" },
-  { no: 4, code: "SAMPLE-MA102", name: "Linear Algebra", type: "Theory", credits: 4, points: 0, grade: "F" },
-  { no: 5, code: "SAMPLE-CAD151", name: "CAD Laboratory", type: "Practical", credits: 3, points: 0, grade: "F" },
-  { no: 6, code: "SAMPLE-UNX152", name: "UNIX Programming Laboratory", type: "Practical", credits: 3, points: 0, grade: "F" },
+  { no: 1, code: "24MA101", name: "M1 – Engineering Mathematics I", type: "Theory", credits: 4, points: 0, grade: "F" },
+  { no: 2, code: "24CH101", name: "Engineering Chemistry", type: "Theory", credits: 4, points: 0, grade: "F" },
+  { no: 3, code: "24CV110", name: "C Programming", type: "Theory", credits: 4, points: 0, grade: "F" },
+  { no: 4, code: "24MA102", name: "Linear Algebra", type: "Theory", credits: 4, points: 0, grade: "F" },
+  { no: 5, code: "24ME151", name: "CAD Laboratory", type: "Practical", credits: 3, points: 0, grade: "F" },
+  { no: 6, code: "24CS152", name: "UNIX Programming Laboratory", type: "Practical", credits: 3, points: 0, grade: "F" },
 ];
+
+const semesterResults = {
+  "I": {
+    title: "FIRST SEMESTER · AUGUST / SEPTEMBER 2026 BETTERMENT",
+    exam: "August / September 2026 Betterment",
+    subjects,
+    sgpa: "Not available",
+    cgpa: "Not available",
+  },
+  "II": {
+    title: "SECOND SEMESTER · AUGUST / SEPTEMBER 2025",
+    exam: "August / September 2025",
+    sgpa: "8.26",
+    cgpa: "8.34",
+    subjects: [
+      { no: 1, code: "24MA210", name: "Engineering Mathematics - II", type: "Theory", credits: 4, points: 9, grade: "A" },
+      { no: 2, code: "24PH210", name: "Engineering Physics", type: "Theory", credits: 4, points: 8, grade: "B" },
+      { no: 3, code: "24EE210", name: "Elements of Electrical Engineering", type: "Theory", credits: 3, points: 8, grade: "B" },
+      { no: 4, code: "24ME211", name: "Elements of Mechanical Engineering", type: "Theory", credits: 3, points: 7, grade: "C" },
+      { no: 5, code: "24CS211", name: "C Programming", type: "Theory", credits: 4, points: 9, grade: "A" },
+      { no: 6, code: "24HU220", name: "Innovation & Design Thinking", type: "Theory", credits: 1, points: 8, grade: "B" },
+      { no: 7, code: "24HU210", name: "Kannada", type: "Theory", credits: 0, points: 0, grade: "Pass" },
+    ],
+  },
+  "III": {
+    title: "THIRD SEMESTER · MARCH 2026",
+    exam: "March 2026",
+    sgpa: "9.01",
+    cgpa: "8.86",
+    subjects: [
+      { no: 1, code: "24MA313", name: "Engineering Mathematics - III", type: "Theory", credits: 3, points: 9, grade: "A" },
+      { no: 2, code: "24IS410", name: "Design & Analysis of Algorithms", type: "Theory", credits: 3, points: 9, grade: "A" },
+      { no: 3, code: "24IS420", name: "Formal Language and Automata Theory", type: "Theory", credits: 4, points: 8, grade: "B" },
+      { no: 4, code: "24IS430", name: "Software Engineering", type: "Theory", credits: 4, points: 8, grade: "B" },
+      { no: 5, code: "24IS440", name: "UNIX Programming", type: "Theory", credits: 4, points: 7, grade: "C" },
+      { no: 6, code: "24IS46L", name: "Design & Analysis of Algorithms Laboratory", type: "Practical", credits: 1.5, points: 9, grade: "A" },
+      { no: 7, code: "24HU412", name: "Environmental Studies", type: "Theory", credits: 2, points: 8, grade: "B" },
+      { no: 8, code: "24ME4520E", name: "Organizational Behavior", type: "Theory", credits: 3, points: 9, grade: "A" },
+    ],
+  },
+  "IV": {
+    title: "FOURTH SEMESTER · SEPTEMBER 2026",
+    exam: "September 2026",
+    sgpa: "8.27",
+    cgpa: "8.42",
+    subjects: [
+      { no: 1, code: "24MA413", name: "Linear Algebra", type: "Theory", credits: 3, points: 9, grade: "A" },
+      { no: 2, code: "24IS410", name: "Design & Analysis of Algorithms", type: "Theory", credits: 3, points: 9, grade: "A" },
+      { no: 3, code: "24IS420", name: "Formal Language and Automata Theory", type: "Theory", credits: 4, points: 8, grade: "B" },
+      { no: 4, code: "24IS430", name: "Software Engineering", type: "Theory", credits: 4, points: 8, grade: "B" },
+      { no: 5, code: "24IS440", name: "UNIX Programming", type: "Theory", credits: 4, points: 7, grade: "C" },
+      { no: 6, code: "24IS46L", name: "Design & Analysis of Algorithms Laboratory", type: "Practical", credits: 1.5, points: 9, grade: "A" },
+      { no: 7, code: "24HU412", name: "Environmental Studies", type: "Theory", credits: 2, points: 8, grade: "B" },
+      { no: 8, code: "24ME4520E", name: "Organizational Behavior", type: "Theory", credits: 3, points: 9, grade: "A" },
+    ],
+  },
+};
+
+const feePerSubject = 300;
+const applicationFee = 200;
 
 function Login() {
   const [show, setShow] = useState(false);
@@ -32,11 +92,12 @@ function Login() {
 
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
-    if (usn.trim().toUpperCase() === student.usn && password) {
+    const acceptedPasswords = ["81230", "82600", "8123082600", "81230 82600"];
+    if (usn.trim().toUpperCase() === student.usn && acceptedPasswords.includes(password.trim())) {
       localStorage.setItem("jss_session", "student");
       navigate("/dashboard");
     } else {
-      setError("Enter the demo USN and any password.");
+      setError("Invalid USN or password.");
     }
   };
 
@@ -63,12 +124,11 @@ function Login() {
           </label>
           <div className="login-options">
             <label className="check"><input type="checkbox" /> Remember me</label>
-            <button type="button" className="text-button" onClick={() => alert("Demo: contact the university Controller Office.")}>Forgot password?</button>
+            <button type="button" className="text-button" onClick={() => alert("Please contact the University Controller Office to reset your password.")}>Forgot password?</button>
           </div>
           {error && <p className="form-error">{error}</p>}
           <button className="primary-button" type="submit">Login</button>
         </form>
-        <p className="demo-note">Demo USN: <strong>01JST24UIS003</strong> · Use any password</p>
       </section>
     </main>
   );
@@ -81,11 +141,14 @@ function Shell({ children }: { children: React.ReactNode }) {
   const menu = [
     { label: "Student Profile", path: "/profile", icon: UserRound },
     { label: "Exam Application", path: "/exam-application", icon: ClipboardCheck },
-    { label: "Online Services", path: "/services", icon: BriefcaseBusiness },
     { label: "Theory Time Table", path: "/timetable", icon: CalendarDays },
     { label: "Download Hall Ticket", path: "/hall-ticket", icon: Download },
     { label: "Results", path: "/results", icon: GraduationCap },
     { label: "RV / PC Application", path: "/rvpc", icon: FileBadge },
+    { label: "RV / PC Application Status", path: "/rvpc-status", icon: ClipboardCheck },
+    { label: "RV / PC Result", path: "/rvpc-result", icon: FileBadge },
+    { label: "Convocation Application", path: "/convocation", icon: GraduationCap },
+    { label: "Change Password", path: "/change-password", icon: Settings },
     { label: "Notifications", path: "/notifications", icon: Bell },
     { label: "Help and Support", path: "/help", icon: CircleHelp },
   ];
@@ -96,7 +159,7 @@ function Shell({ children }: { children: React.ReactNode }) {
         <button className="icon-button menu-toggle" onClick={() => setMobileOpen(!mobileOpen)}><Menu /></button>
         <div className="university-brand">
           <div className="logo-mark small">JSS</div>
-          <div><b>JSS STU</b><span>Student E-Governance Portal</span></div>
+          <div><b>052 - JSS SCIENCE AND TECHNOLOGY UNIVERSITY, MYSURU</b><span>Student E-Governance Portal</span></div>
         </div>
         <div className="top-actions">
           <button className="icon-button" onClick={() => navigate("/notifications")}><Bell /><i /></button>
@@ -115,6 +178,12 @@ function Shell({ children }: { children: React.ReactNode }) {
       </aside>
       {mobileOpen && <div className="overlay" onClick={() => setMobileOpen(false)} />}
       <main className="content">{children}</main>
+      <nav className="bottom-nav">
+        <Link to="/dashboard"><LayoutDashboard /><span>Home</span></Link>
+        <Link to="/academic"><GraduationCap /><span>Academic</span></Link>
+        <Link to="/results"><FileBadge /><span>Results</span></Link>
+        <Link to="/profile"><UserRound /><span>Profile</span></Link>
+      </nav>
     </div>
   );
 }
@@ -130,7 +199,7 @@ function Dashboard() {
   ];
   return (
     <Shell>
-      <div className="page-heading"><div><span>STUDENT DASHBOARD</span><h1>Welcome, {student.name}</h1></div><p><b>Academic Year</b><br />2024–25</p></div>
+      <div className="page-heading"><div><span>STUDENT DASHBOARD</span><h1>Welcome, {student.name}</h1></div><p><b>Academic Year</b><br />2026–27</p></div>
       <section className="profile-strip">
         <div className="profile-photo">AY</div>
         <div><span>Student Name</span><b>{student.name}</b></div>
@@ -142,51 +211,63 @@ function Dashboard() {
         {tiles.map(({ title, icon: Icon, path }) => <button key={title} onClick={() => navigate(path)}><Icon /><span>{title}</span></button>)}
       </section>
       <section className="dashboard-grid">
-        <article className="panel"><div className="panel-title"><h2>Academic Summary</h2><GraduationCap /></div><div className="summary-row"><span>Current Semester</span><b>I</b></div><div className="summary-row"><span>Registered Credits</span><b>22</b></div><div className="summary-row"><span>Student Status</span><b className="status-warning">Active</b></div></article>
+        <article className="panel"><div className="panel-title"><h2>Academic Summary</h2><GraduationCap /></div><div className="summary-row"><span>Current Semester</span><b>V</b></div><div className="summary-row"><span>Registered Credits</span><b>Not published</b></div><div className="summary-row"><span>Student Status</span><b className="status-warning">Active</b></div></article>
         <article className="panel"><div className="panel-title"><h2>Attendance Overview</h2><UsersRound /></div><div className="attendance-ring"><strong>78%</strong><span>Overall</span></div></article>
-        <article className="panel result-preview"><div className="panel-title"><h2>Latest Result</h2><Link to="/results">View Result</Link></div><p>I Semester Examination · January 2026</p><div className="fail-summary"><strong>4</strong><span>Failed subjects</span></div></article>
-        <article className="panel"><div className="panel-title"><h2>Notifications</h2><Bell /></div><ul className="notice-list"><li><b>Examination application</b><span>Registration open</span></li><li><b>I Semester result</b><span>Demonstration record published</span></li></ul></article>
+        <article className="panel result-preview"><div className="panel-title"><h2>Latest Result</h2><Link to="/results">View Result</Link></div><p>I Semester Betterment · August / September 2026</p><div className="fail-summary"><strong>6</strong><span>Failed subjects</span></div></article>
+        <article className="panel"><div className="panel-title"><h2>Notifications</h2><Bell /></div><ul className="notice-list"><li><b>Betterment examination application</b><span>August / September 2026 registration open</span></li><li><b>I Semester result</b><span>Betterment result sheet published</span></li></ul></article>
       </section>
     </Shell>
   );
 }
 
 function Results() {
-  const [semester, setSemester] = useState("I");
-  const registered = subjects.reduce((sum, item) => sum + item.credits, 0);
-  const earned = subjects.filter((item) => item.grade !== "F").reduce((sum, item) => sum + item.credits, 0);
+  const [semester, setSemester] = useState<"I" | "II" | "III" | "IV" | "V">("I");
+  const result = semester === "V" ? null : semesterResults[semester];
+  const resultSubjects = result?.subjects ?? [];
+  const registered = resultSubjects.reduce((sum, item) => sum + item.credits, 0);
+  const passed = resultSubjects.filter((item) => item.grade !== "F").length;
+  const failed = resultSubjects.length - passed;
+  const earned = resultSubjects.filter((item) => item.grade !== "F").reduce((sum, item) => sum + item.credits, 0);
   return (
     <Shell>
       <div className="page-heading">
         <div><span>EXAMINATION RESULTS</span><h1>Semester Result</h1></div>
         <div className="heading-actions">
-          <select value={semester} onChange={(e) => setSemester(e.target.value)}><option>I</option><option>II</option><option>III</option></select>
+          <select value={semester} onChange={(e) => setSemester(e.target.value)}>
+            <option value="I">Semester I · Betterment</option>
+            <option value="II">Semester II</option><option value="III">Semester III</option>
+            <option value="IV">Semester IV</option><option value="V">Semester V</option>
+          </select>
           <button className="secondary-button" onClick={() => window.print()}><Printer /> Print</button>
           <button className="primary-button small" onClick={() => window.print()}><Download /> Download PDF</button>
         </div>
       </div>
       <section className="result-sheet">
-        <div className="demonstration-banner">DEMONSTRATION RECORD — This is simulated academic data for a student portal prototype and is not an official university result.</div>
         <div className="sheet-header">
           <div className="logo-mark">JSS</div>
           <div><h2>JSS SCIENCE AND TECHNOLOGY UNIVERSITY, MYSURU</h2><p>Sri Jayachamarajendra College of Engineering · College Code: 1002</p></div>
-        </section>
-        <h3 className="sheet-section-title">SEMESTER {semester} EXAMINATION RESULT</h3>
+        </div>
+        {result ? <>
+        <h3 className="sheet-section-title">{result.title} EXAMINATION RESULT</h3>
         <div className="student-result-info">
           <div><span>USN</span><b>{student.usn}</b></div><div><span>Student Name</span><b>{student.name}</b></div>
-          <div><span>Department</span><b>Information Science and Engineering</b></div><div><span>Examination</span><b>I Semester · January 2026</b></div>
+          <div><span>Father Name</span><b>RAVI PRAKESH Y S</b></div><div><span>Mother Name</span><b>SHREELAKSHMI</b></div>
+          <div><span>Department</span><b>Information Science and Engineering</b></div><div><span>Examination</span><b>{result.exam}</b></div>
         </div>
         <div className="table-wrap"><table className="result-table">
           <thead><tr><th>Sl. No.</th><th>Course Code</th><th>Course Name</th><th>Th./Pr.</th><th>Credits (A)</th><th>Grade Points (B)</th><th>Credit Points (A×B)</th><th>Result Grade</th></tr></thead>
-          <tbody>{subjects.map((item) => <tr key={item.no}><td>{item.no}</td><td>{item.code}</td><td className="subject-name">{item.name}</td><td>{item.type}</td><td>{item.credits}</td><td>{item.points}</td><td>{item.credits * item.points}</td><td><span className="fail-grade"><b>{item.grade}</b> Fail</span></td></tr>)}</tbody>
+          <tbody>{resultSubjects.map((item) => <tr key={item.no}><td>{item.no}</td><td>{item.code}</td><td className="subject-name">{item.name}</td><td>{item.type === "Theory" ? "Th." : "Pr."}</td><td>{item.credits}</td><td>{Number(item.points).toFixed(1)}</td><td>{(item.credits * item.points).toFixed(1)}</td><td><span className={item.grade === "F" ? "fail-grade" : "pass-grade"}>{item.grade === "F" ? "F · Fail" : item.grade}</span></td></tr>)}</tbody>
         </table></div>
+        <p className="passing-criteria"><b>Passing Criteria:</b> Minimum to pass — SEE 40%, CIE 50%, Aggregate 45%.</p>
         <h3 className="sheet-section-title">RESULT SUMMARY</h3>
         <div className="result-summary">
           <div><span>Total Registered Credits</span><b>{registered}</b></div><div><span>Total Earned Credits</span><b>{earned}</b></div>
-          <div><span>Passed Subjects</span><b>0</b></div><div><span>Failed Subjects</span><b>6</b></div>
-          <div><span>Semester SGPA</span><b>Not available</b></div><div><span>Overall CGPA</span><b>Not available</b></div>
-          <div><span>College Code</span><b>1002</b></div><div><span>Overall Result</span><b className="result-fail">FAIL</b></div>
+          <div><span>Passed Subjects</span><b>{passed}</b></div><div><span>Failed Subjects</span><b>{failed}</b></div>
+          <div><span>Semester SGPA</span><b>{result.sgpa}</b></div><div><span>Overall CGPA</span><b>{result.cgpa}</b></div>
+          <div><span>College Code</span><b>1002</b></div><div><span>Overall Result</span><b className={failed ? "result-fail" : "pass-grade"}>{failed ? "FAIL" : "PASS"}</b></div>
         </div>
+        <p className="record-disclaimer">Simulated academic record for demonstration; not an official university result.</p>
+        </> : <div className="empty-state"><GraduationCap /><h3>Semester V result is not published yet</h3><p>Results will appear here after they are officially released.</p></div>}
       </section>
     </Shell>
   );
@@ -197,15 +278,22 @@ function Protected() {
 }
 
 function Page({ title, description }: { title: string; description: string }) {
+  const [submitted, setSubmitted] = useState(false);
   return (
     <Shell>
       <div className="page-heading"><div><span>STUDENT SERVICES</span><h1>{title}</h1></div></div>
       <section className="panel service-panel">
         <h2>{title}</h2>
         <p>{description}</p>
+        {title === "Exam Application" && <div className="service-form"><label>Examination<select defaultValue="August / September 2026 - Betterment"><option>August / September 2026 - Betterment</option><option>September 2026</option></select></label><label>Semester<select defaultValue="I"><option>I</option><option>II</option><option>III</option><option>IV</option></select></label></div>}
+        {title === "RV / PC Application" && <div className="service-form"><label>Application Type<select><option>Revaluation</option><option>Photocopy</option></select></label><label>Subject<select>{subjects.map((s) => <option key={s.no}>{s.name}</option>)}</select></label></div>}
+        {title === "Online Services" && <div className="service-form"><label>Document<select><option>Bonafide Certificate</option><option>Study Certificate</option><option>Transcript Request</option></select></label><label>Purpose<input placeholder="Enter purpose" /></label></div>}
+        {title === "Change Password" && <div className="service-form"><label>Current Password<input type="password" /></label><label>New Password<input type="password" /></label></div>}
+        {title === "Help and Support" && <div className="service-form"><label>Category<select><option>Examination</option><option>Results</option><option>Application</option><option>Technical</option></select></label><label>Issue<input placeholder="Describe your issue" /></label></div>}
+        {submitted && <p className="form-success">Your request has been submitted successfully.</p>}
         <div className="service-actions">
-          <button className="primary-button small" onClick={() => alert(`${title} request submitted in this prototype.`)}>Submit Request</button>
-          <button className="secondary-button" onClick={() => alert("Your prototype records have been refreshed.")}>Refresh Status</button>
+          <button className="primary-button small" onClick={() => setSubmitted(true)}>Submit Request</button>
+          <button className="secondary-button" onClick={() => setSubmitted(false)}>Clear Status</button>
         </div>
       </section>
     </Shell>
@@ -222,6 +310,7 @@ function Profile() {
           <div><span>University</span><b>JSS Science and Technology University</b></div><div><span>College</span><b>Sri Jayachamarajendra College of Engineering</b></div>
           <div><span>College Code</span><b>1002</b></div><div><span>Degree</span><b>Bachelor of Engineering</b></div>
           <div><span>Department</span><b>{student.department}</b></div><div><span>Semester</span><b>{student.semester}</b></div>
+          <div><span>Father's Name</span><b>RAVI PRAKESH Y S</b></div><div><span>Mother's Name</span><b>SHREELAKSHMI</b></div>
           <div><span>Academic Year</span><b>2024–25</b></div><div><span>University Code</span><b>052</b></div>
         </article>
       </section>
@@ -281,6 +370,10 @@ export default function App() {
       <Route path="/services" element={localStorage.getItem("jss_session") ? <Page title="Online Services" description="Request bonafide certificates, study certificates, transcripts and academic documents." /> : <Navigate to="/login" replace />} />
       <Route path="/hall-ticket" element={localStorage.getItem("jss_session") ? <Page title="Download Hall Ticket" description="Hall tickets are available only after examination application approval." /> : <Navigate to="/login" replace />} />
       <Route path="/rvpc" element={localStorage.getItem("jss_session") ? <Page title="RV / PC Application" description="Apply for revaluation or photocopy of any I Semester subject." /> : <Navigate to="/login" replace />} />
+      <Route path="/rvpc-status" element={localStorage.getItem("jss_session") ? <Page title="RV / PC Application Status" description="Track the status of revaluation and photocopy applications." /> : <Navigate to="/login" replace />} />
+      <Route path="/rvpc-result" element={localStorage.getItem("jss_session") ? <Page title="RV / PC Result" description="View processed revaluation and photocopy results." /> : <Navigate to="/login" replace />} />
+      <Route path="/convocation" element={localStorage.getItem("jss_session") ? <Page title="Convocation Application" description="Submit a convocation application and track its approval status." /> : <Navigate to="/login" replace />} />
+      <Route path="/change-password" element={localStorage.getItem("jss_session") ? <Page title="Change Password" description="Update your student portal password securely." /> : <Navigate to="/login" replace />} />
       <Route path="/notifications" element={localStorage.getItem("jss_session") ? <Page title="Notifications" description="Examination registrations, result updates and official university announcements." /> : <Navigate to="/login" replace />} />
       <Route path="/help" element={localStorage.getItem("jss_session") ? <Page title="Help and Support" description="Create a support ticket for examination, result or application-related queries." /> : <Navigate to="/login" replace />} />
       <Route path="/admin" element={<Admin />} />

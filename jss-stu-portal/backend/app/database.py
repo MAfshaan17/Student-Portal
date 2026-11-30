@@ -24,7 +24,7 @@ class LocalDatabase:
         from app.core import hash_password
         return {
             "users": [
-                {"identifier": "01JST24UIS003", "password": hash_password(os.getenv("STUDENT_DEMO_PASSWORD", "Demo@123")), "role": "student"},
+                {"identifier": "01JST24UIS003", "password": hash_password(os.getenv("STUDENT_PASSWORD", "81230")), "role": "student"},
                 {"identifier": "ADMIN1002", "password": hash_password(os.getenv("ADMIN_DEMO_PASSWORD", "Admin@123")), "role": "admin"},
             ],
             "student": {"name": "ABHAY YAGATI", "usn": "01JST24UIS003", "department": "Information Science and Engineering", "college": "SJCE", "college_code": "1002", "semester": "I"},

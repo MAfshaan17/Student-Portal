@@ -9,7 +9,7 @@ def test_health():
     assert response.json()["status"] == "ok"
 
 def test_failed_subjects():
-    login = client.post("/api/auth/login", json={"identifier": "01JST24UIS003", "password": "Demo@123"})
+    login = client.post("/api/auth/login", json={"identifier": "01JST24UIS003", "password": "81230"})
     assert login.status_code == 200
     token = login.json()["access_token"]
     result = client.get("/api/results/I", headers={"Authorization": f"Bearer {token}"})
