@@ -5,7 +5,7 @@ services:
       - "8000:8000"
     environment:
       JWT_SECRET: ${JWT_SECRET:-development-only-change-this-secret}
-      STUDENT_PASSWORD: ${STUDENT_PASSWORD:-81230}
+      STUDENT_PASSWORD: ${STUDENT_PASSWORD:-8123082600}
       ADMIN_DEMO_PASSWORD: ${ADMIN_DEMO_PASSWORD:-Admin@123}
       MONGO_URI: ${MONGO_URI:-}
     volumes:

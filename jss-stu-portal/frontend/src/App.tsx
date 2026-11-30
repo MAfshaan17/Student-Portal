@@ -80,8 +80,11 @@ const semesterResults = {
   },
 };
 
-const feePerSubject = 300;
-const applicationFee = 200;
+const feePerSubject = 1000;
+const semesterOptions = ["I", "II", "III", "IV", "V"] as const;
+type Semester = typeof semesterOptions[number];
+const isSemester = (value: string): value is Semester =>
+  semesterOptions.some((semester) => semester === value);
 
 function Login() {
   const [show, setShow] = useState(false);
@@ -92,8 +95,7 @@ function Login() {
 
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
-    const acceptedPasswords = ["81230", "82600", "8123082600", "81230 82600"];
-    if (usn.trim().toUpperCase() === student.usn && acceptedPasswords.includes(password.trim())) {
+    if (usn.trim().toUpperCase() === student.usn && password.trim() === "8123082600") {
       localStorage.setItem("jss_session", "student");
       navigate("/dashboard");
     } else {
@@ -221,7 +223,7 @@ function Dashboard() {
 }
 
 function Results() {
-  const [semester, setSemester] = useState<"I" | "II" | "III" | "IV" | "V">("I");
+  const [semester, setSemester] = useState<Semester>("I");
   const result = semester === "V" ? null : semesterResults[semester];
   const resultSubjects = result?.subjects ?? [];
   const registered = resultSubjects.reduce((sum, item) => sum + item.credits, 0);
@@ -233,7 +235,9 @@ function Results() {
       <div className="page-heading">
         <div><span>EXAMINATION RESULTS</span><h1>Semester Result</h1></div>
         <div className="heading-actions">
-          <select value={semester} onChange={(e) => setSemester(e.target.value)}>
+          <select value={semester} onChange={(e) => {
+            if (isSemester(e.target.value)) setSemester(e.target.value);
+          }}>
             <option value="I">Semester I · Betterment</option>
             <option value="II">Semester II</option><option value="III">Semester III</option>
             <option value="IV">Semester IV</option><option value="V">Semester V</option>
@@ -287,7 +291,6 @@ function Page({ title, description }: { title: string; description: string }) {
         <p>{description}</p>
         {title === "Exam Application" && <div className="service-form"><label>Examination<select defaultValue="August / September 2026 - Betterment"><option>August / September 2026 - Betterment</option><option>September 2026</option></select></label><label>Semester<select defaultValue="I"><option>I</option><option>II</option><option>III</option><option>IV</option></select></label></div>}
         {title === "RV / PC Application" && <div className="service-form"><label>Application Type<select><option>Revaluation</option><option>Photocopy</option></select></label><label>Subject<select>{subjects.map((s) => <option key={s.no}>{s.name}</option>)}</select></label></div>}
-        {title === "Online Services" && <div className="service-form"><label>Document<select><option>Bonafide Certificate</option><option>Study Certificate</option><option>Transcript Request</option></select></label><label>Purpose<input placeholder="Enter purpose" /></label></div>}
         {title === "Change Password" && <div className="service-form"><label>Current Password<input type="password" /></label><label>New Password<input type="password" /></label></div>}
         {title === "Help and Support" && <div className="service-form"><label>Category<select><option>Examination</option><option>Results</option><option>Application</option><option>Technical</option></select></label><label>Issue<input placeholder="Describe your issue" /></label></div>}
         {submitted && <p className="form-success">Your request has been submitted successfully.</p>}
@@ -311,9 +314,86 @@ function Profile() {
           <div><span>College Code</span><b>1002</b></div><div><span>Degree</span><b>Bachelor of Engineering</b></div>
           <div><span>Department</span><b>{student.department}</b></div><div><span>Semester</span><b>{student.semester}</b></div>
           <div><span>Father's Name</span><b>RAVI PRAKESH Y S</b></div><div><span>Mother's Name</span><b>SHREELAKSHMI</b></div>
-          <div><span>Academic Year</span><b>2024–25</b></div><div><span>University Code</span><b>052</b></div>
+          <div><span>Academic Year</span><b>2026–27</b></div><div><span>University Code</span><b>052</b></div>
         </article>
       </section>
+    </Shell>
+  );
+}
+
+function ExamApplication() {
+  const [semester, setSemester] = useState<Semester>("I");
+  const [examType, setExamType] = useState("betterment");
+  const [selected, setSelected] = useState<number[]>(subjects.map((subject) => subject.no));
+  const [paymentState, setPaymentState] = useState(localStorage.getItem("jss_exam_payment") || "");
+  const availableSubjects = semester === "V" ? [] : semesterResults[semester].subjects;
+  const selectedSubjects = availableSubjects.filter((subject) => selected.includes(subject.no));
+  const total = selectedSubjects.length * feePerSubject;
+
+  const changeSemester = (value: Semester) => {
+    setSemester(value);
+    setSelected(value === "I" ? subjects.map((subject) => subject.no) : []);
+    setPaymentState("");
+  };
+
+  const submitApplication = (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!selectedSubjects.length) return;
+    const application = {
+      id: `JSS-${Date.now()}`,
+      examType,
+      semester,
+      subjects: selectedSubjects.map((subject) => subject.name),
+      fee: total,
+      paymentMethod: "Visa",
+      paymentStatus: "Paid (prototype)",
+      applicationStatus: "Submitted",
+      submittedAt: new Date().toISOString(),
+    };
+    const existing = JSON.parse(localStorage.getItem("jss_exam_applications") || "[]");
+    localStorage.setItem("jss_exam_applications", JSON.stringify([application, ...existing]));
+    localStorage.setItem("jss_exam_payment", "paid");
+    setPaymentState("paid");
+  };
+
+  return (
+    <Shell>
+      <div className="page-heading"><div><span>EXAMINATION SERVICES</span><h1>Exam Application</h1></div></div>
+      <form className="panel exam-application" onSubmit={submitApplication}>
+        <p>Select the examination and semester, verify subjects, then confirm the fee payment.</p>
+        <div className="service-form">
+          <label>Examination
+            <select value={examType} onChange={(event) => { setExamType(event.target.value); setPaymentState(""); }}>
+              <option value="betterment">August / September 2026 · Betterment</option>
+              <option value="regular">Regular Examination</option>
+            </select>
+          </label>
+          <label>Semester
+            <select value={semester} onChange={(event) => {
+              if (isSemester(event.target.value)) changeSemester(event.target.value);
+            }}>
+              {semesterOptions.map((value) => <option key={value} value={value}>Semester {value}</option>)}
+            </select>
+          </label>
+        </div>
+        <h2 className="form-section-title">Subjects for application</h2>
+        {availableSubjects.length ? <div className="exam-subject-list">
+          {availableSubjects.map((subject) => <label key={subject.no} className="exam-subject">
+            <input type="checkbox" checked={selected.includes(subject.no)} onChange={(event) => {
+              setPaymentState("");
+              setSelected(event.target.checked ? [...selected, subject.no] : selected.filter((id) => id !== subject.no));
+            }} />
+            <span>{subject.name}<small>{subject.credits} credits · {subject.type === "Theory" ? "Theory" : "Practical"}</small></span>
+          </label>)}
+        </div> : <p className="empty-inline">Semester V subject registration has not been published yet.</p>}
+        <div className="fee-summary">
+          <div><span>Subject fees ({selectedSubjects.length} × ₹{feePerSubject})</span><b>₹{selectedSubjects.length * feePerSubject}</b></div>
+          <div className="fee-total"><span>Total payable</span><b>₹{total}</b></div>
+        </div>
+        <p className="fee-note">Prototype fee schedule for demonstration only. No real Visa transaction or charge will be made.</p>
+        {paymentState === "paid" && <div className="form-success">Application submitted · Visa payment recorded · Awaiting university approval.</div>}
+        <button className="primary-button" type="submit" disabled={!selectedSubjects.length || paymentState === "paid"}>Pay ₹{total} with Visa &amp; Submit</button>
+      </form>
     </Shell>
   );
 }
@@ -338,9 +418,19 @@ function Attendance() {
 }
 
 function Timetable() {
-  const exam = subjects.map((s, i) => ({ ...s, date: ["28 Jan 2026", "30 Jan 2026", "02 Feb 2026", "04 Feb 2026", "06 Feb 2026", "08 Feb 2026"][i], time: i % 2 ? "2:00 PM – 5:00 PM" : "10:00 AM – 1:00 PM" }));
+  const [semester, setSemester] = useState("V");
   return (
-    <Shell><div className="page-heading"><div><span>EXAMINATIONS</span><h1>Theory Time Table</h1></div><button className="secondary-button" onClick={() => window.print()}><Download /> Download PDF</button></div><section className="panel"><div className="table-wrap"><table className="result-table"><thead><tr><th>Course Code</th><th>Subject</th><th>Date</th><th>Time</th><th>Venue</th></tr></thead><tbody>{exam.map((e) => <tr key={e.no}><td>{e.code}</td><td className="subject-name">{e.name}</td><td>{e.date}</td><td>{e.time}</td><td>College Exam Hall 1</td></tr>)}</tbody></table></div></section></Shell>
+    <Shell>
+      <div className="page-heading"><div><span>EXAMINATIONS</span><h1>Theory Time Table</h1></div>
+        <select className="semester-select" value={semester} onChange={(event) => setSemester(event.target.value)}>{["I", "II", "III", "IV", "V"].map((item) => <option key={item} value={item}>Semester {item}</option>)}</select>
+      </div>
+      <section className="panel timetable-release">
+        <CalendarDays />
+        <h2>Timetable releasing soon</h2>
+        <p>The Semester {semester} examination timetable has not been published yet.</p>
+        <span>Check notifications for the official release.</span>
+      </section>
+    </Shell>
   );
 }
 
@@ -366,8 +456,7 @@ export default function App() {
       <Route path="/academic" element={localStorage.getItem("jss_session") ? <Academic /> : <Navigate to="/login" replace />} />
       <Route path="/attendance" element={localStorage.getItem("jss_session") ? <Attendance /> : <Navigate to="/login" replace />} />
       <Route path="/timetable" element={localStorage.getItem("jss_session") ? <Timetable /> : <Navigate to="/login" replace />} />
-      <Route path="/exam-application" element={localStorage.getItem("jss_session") ? <Page title="Exam Application" description="Select an examination, confirm your I Semester subjects and submit the application fee details." /> : <Navigate to="/login" replace />} />
-      <Route path="/services" element={localStorage.getItem("jss_session") ? <Page title="Online Services" description="Request bonafide certificates, study certificates, transcripts and academic documents." /> : <Navigate to="/login" replace />} />
+      <Route path="/exam-application" element={localStorage.getItem("jss_session") ? <ExamApplication /> : <Navigate to="/login" replace />} />
       <Route path="/hall-ticket" element={localStorage.getItem("jss_session") ? <Page title="Download Hall Ticket" description="Hall tickets are available only after examination application approval." /> : <Navigate to="/login" replace />} />
       <Route path="/rvpc" element={localStorage.getItem("jss_session") ? <Page title="RV / PC Application" description="Apply for revaluation or photocopy of any I Semester subject." /> : <Navigate to="/login" replace />} />
       <Route path="/rvpc-status" element={localStorage.getItem("jss_session") ? <Page title="RV / PC Application Status" description="Track the status of revaluation and photocopy applications." /> : <Navigate to="/login" replace />} />
