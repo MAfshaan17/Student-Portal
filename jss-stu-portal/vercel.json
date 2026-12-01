@@ -3,5 +3,6 @@
   "framework": "vite",
   "installCommand": "npm install --include=dev --prefix frontend",
   "buildCommand": "npm run build --prefix frontend",
-  "outputDirectory": "frontend/dist"
+  "outputDirectory": "frontend/dist",
+  "rewrites": [{ "source": "/login", "destination": "/" }]
 }

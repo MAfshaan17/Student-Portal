@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: jss-stu-portal-api
+    runtime: python
+    rootDir: jss-stu-portal/backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.11
+      - key: APP_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGO_URI
+        sync: false
+      - key: MONGO_DB_NAME
+        value: jss_stu_portal
+      - key: CORS_ORIGINS
+        value: https://student-portal-2ej6.vercel.app

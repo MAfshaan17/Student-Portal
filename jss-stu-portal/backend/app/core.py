@@ -4,6 +4,8 @@ from jose import JWTError, jwt
 from passlib.context import CryptContext
 
 SECRET_KEY = os.getenv("JWT_SECRET", "development-only-change-this-secret")
+if os.getenv("APP_ENV", "development").lower() == "production" and not os.getenv("JWT_SECRET"):
+    raise RuntimeError("JWT_SECRET is required when APP_ENV=production")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "480"))
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")

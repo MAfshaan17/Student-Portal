@@ -136,8 +136,8 @@ function Login() {
             <label className="check"><input type="checkbox" /> Remember me</label>
             <button type="button" className="text-button" onClick={() => alert("Please contact the University Controller Office to reset your password.")}>Forgot password?</button>
           </div>
-          {error && <p className="form-error">{error}</p>}
-          <button className="primary-button" type="submit" disabled={submitting}>{submitting ? "Signing in…" : "Login"}</button>
+          {error && <p className="form-error" role="alert" aria-live="assertive">{error}</p>}
+          <button className="primary-button" type="submit" disabled={submitting} aria-live="polite">{submitting ? "Signing in…" : "Login"}</button>
         </form>
       </section>
     </main>

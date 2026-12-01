@@ -1,13 +1,27 @@
-from fastapi import FastAPI, Header, HTTPException
+import os
+
+from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-import os
+from pymongo.errors import PyMongoError
+from starlette.responses import JSONResponse
 from app.core import verify_password, create_access_token, decode_token
-from app.database import db
+from app.database import DatabaseNotInitialized, db
 
 app = FastAPI(title="JSS STU Student E-Governance API", version="1.0.0")
-allowed_origins = [origin.strip().rstrip("/") for origin in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",") if origin.strip()]
+default_origins = "http://localhost:5173,https://student-portal-2ej6.vercel.app"
+allowed_origins = [origin.strip().rstrip("/") for origin in os.getenv("CORS_ORIGINS", default_origins).split(",") if origin.strip()]
 app.add_middleware(CORSMiddleware, allow_origins=allowed_origins, allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
+
+
+@app.exception_handler(DatabaseNotInitialized)
+async def database_not_initialized(_: Request, exc: DatabaseNotInitialized):
+    return JSONResponse(status_code=503, content={"detail": str(exc)})
+
+
+@app.exception_handler(PyMongoError)
+async def database_unavailable(_: Request, __: PyMongoError):
+    return JSONResponse(status_code=503, content={"detail": "Database unavailable"})
 
 class LoginRequest(BaseModel):
     identifier: str
@@ -33,7 +47,8 @@ def require_admin(authorization: str = Header(default="")):
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "database": "local-json" }
+    state = db.health()
+    return {"status": "ok", **state}
 
 @app.post("/api/auth/login")
 def login(request: LoginRequest):
